@@ -1,0 +1,232 @@
+
+import { X } from 'lucide-react';
+import { useEffect } from 'react';
+import { COPY } from '../data/schoolData';
+import type { Language } from '../types/portal';
+
+interface PolicyModalProps {
+  type: 'privacy' | 'terms' | 'sitemap' | null;
+  lang: Language;
+  onClose: () => void;
+}
+
+export function PolicyModal({
+  type,
+  lang,
+  onClose,
+}: PolicyModalProps) {
+
+  useEffect(() => {
+    if (!type) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [type, onClose]);
+
+  if (!type) return null;
+
+  const isSinhala = lang === 'si';
+
+  const titles = {
+    privacy: isSinhala
+      ? 'රහස්‍යතා ප්‍රතිපත්තිය'
+      : 'Privacy Policy',
+
+    terms: isSinhala
+      ? 'භාවිත කොන්දේසි'
+      : 'Terms & Conditions',
+
+    sitemap: isSinhala
+      ? 'වෙබ් අඩවි සිතියම'
+      : 'Website Sitemap',
+  };
+
+  const sitemapItems = [
+    { href: '#home', label: COPY.nav.home[lang] },
+    { href: '#about', label: COPY.nav.about[lang] },
+    { href: '#academics', label: COPY.nav.academics[lang] },
+    { href: '#staff', label: COPY.nav.staff[lang] },
+    { href: '#student-life', label: COPY.studentLife.heading[lang] },
+    { href: '#facilities', label: COPY.facilities.heading[lang] },
+    { href: '#notices', label: COPY.nav.notices[lang] },
+    { href: '#gallery', label: COPY.nav.gallery[lang] },
+    { href: '#contact', label: COPY.nav.contact[lang] },
+  ];
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 backdrop-blur-sm p-4"
+      role="presentation"
+      onMouseDown={(event) => {
+        if (event.target === event.currentTarget) {
+          onClose();
+        }
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="policy-modal-title"
+        className="relative w-full max-w-lg max-h-[85vh] overflow-y-auto rounded-2xl bg-white p-6 shadow-2xl sm:p-8"
+      >
+        <button
+          type="button"
+          onClick={onClose}
+          aria-label={isSinhala ? 'වසන්න' : 'Close'}
+          className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+        >
+          <X className="h-5 w-5" />
+        </button>
+
+        <h2
+          id="policy-modal-title"
+          className="mb-5 pr-10 text-xl font-bold text-blue-950"
+        >
+          {titles[type]}
+        </h2>
+
+        {type === 'sitemap' && (
+          <ul className="divide-y divide-gray-200">
+            {sitemapItems.map((item) => (
+              <li key={item.href}>
+                <a
+                  href={item.href}
+                  onClick={onClose}
+                  className="block py-3 text-sm text-gray-700 transition hover:pl-2 hover:text-blue-700"
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))}
+          </ul>
+        )}
+
+        {type === 'privacy' && (
+          <div className="space-y-4 text-sm leading-7 text-gray-600">
+            {isSinhala ? (
+              <>
+                <p>
+                  අ/ මකුලෑව විද්‍යාලයේ වෙබ් අඩවියට ඔබ සාදරයෙන්
+                  පිළිගනිමු. මෙම රහස්‍යතා ප්‍රතිපත්තිය මඟින්
+                  වෙබ් අඩවිය භාවිතයේදී ඔබගේ පුද්ගලික තොරතුරු
+                  සම්බන්ධයෙන් කටයුතු කරන ආකාරය පැහැදිලි කරයි.
+                </p>
+                <p>
+                  ඔබ විසින් සම්බන්ධතා පෝරමය හරහා ලබාදෙන
+                  තොරතුරු පාසල් පරිපාලන කටයුතු සහ විමසීම්
+                  සඳහා ප්‍රතිචාර දැක්වීමට පමණක් භාවිතා කළ යුතුය.
+                </p>
+                <p>
+                  පුද්ගලික තොරතුරු ආරක්ෂා කිරීම සඳහා
+                  සුදුසු ආරක්ෂක ක්‍රියාමාර්ග ගත යුතු අතර,
+                  නීතියෙන් අවශ්‍ය වන අවස්ථාවල හැර අනවසර
+                  පාර්ශ්වයන් සමඟ තොරතුරු බෙදා නොගත යුතුය.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  Welcome to the official website of
+                  A/Makulewa Vidyalaya. This Privacy Policy
+                  explains how information submitted through
+                  this website should be handled.
+                </p>
+                <p>
+                  Information submitted through contact forms
+                  may be used by the school administration
+                  to respond to inquiries and provide
+                  relevant school-related information.
+                </p>
+                <p>
+                  Appropriate security measures should be
+                  maintained to protect personal information.
+                  Information should not be shared with
+                  unauthorized parties unless required by law.
+                </p>
+              </>
+            )}
+          </div>
+        )}
+
+        {type === 'terms' && (
+          <div className="space-y-4 text-sm leading-7 text-gray-600">
+            {isSinhala ? (
+              <>
+                <p>
+                  මෙම වෙබ් අඩවිය අ/ මකුලෑව විද්‍යාලයේ
+                  සිසුන්, දෙමාපියන්, ගුරුවරුන් සහ පාසල්
+                  ප්‍රජාවගේ තොරතුරු දැනගැනීම සඳහා සකස් කර ඇත.
+                </p>
+                <p>
+                  වෙබ් අඩවියේ පළ කරන තොරතුරු අධ්‍යාපනික
+                  සහ දැනුවත් කිරීමේ අරමුණු සඳහා භාවිතා කළ
+                  යුතුය.
+                </p>
+                <p>
+                  නිල විභාග දිනයන්, පාසල් නිවාඩු සහ
+                  අධ්‍යාපන චක්‍රලේඛ සඳහා අදාළ රාජ්‍ය
+                  ආයතන විසින් නිකුත් කරන නිල නිවේදන
+                  අනුගමනය කරන්න.
+                </p>
+                <p>
+                  පාසලේ අවසරයකින් තොරව මෙම වෙබ් අඩවියේ
+                  අන්තර්ගතය වෙනස් කිරීම හෝ වැරදි ලෙස
+                  භාවිතා කිරීමෙන් වළකින්න.
+                </p>
+              </>
+            ) : (
+              <>
+                <p>
+                  This website is intended to provide
+                  information to students, parents, teachers
+                  and the community of A/Makulewa Vidyalaya.
+                </p>
+                <p>
+                  Information published on this website
+                  should be used for educational and
+                  informational purposes.
+                </p>
+                <p>
+                  Always refer to official government
+                  announcements for examination dates,
+                  school holidays and education circulars.
+                </p>
+                <p>
+                  Users must not modify, misuse or
+                  distribute website content without
+                  appropriate authorization.
+                </p>
+              </>
+            )}
+          </div>
+        )}
+
+        <div className="mt-6 border-t border-gray-200 pt-4">
+          <p className="text-center text-xs text-gray-400">
+            © {new Date().getFullYear()} A/Makulewa Vidyalaya.
+            {isSinhala
+              ? ' සියලු හිමිකම් ඇවිරිණි.'
+              : ' All Rights Reserved.'}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={onClose}
+          className="mt-5 w-full rounded-lg bg-blue-900 px-4 py-3 text-sm font-semibold text-white transition hover:bg-blue-800"
+        >
+          {isSinhala ? 'වසන්න' : 'Close'}
+        </button>
+      </div>
+    </div>
+  );
+}
